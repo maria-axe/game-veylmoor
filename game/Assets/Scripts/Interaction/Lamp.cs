@@ -9,12 +9,17 @@ namespace Veylmoor.Interaction
         [SerializeField] Color glow = new Color(1f, 0.72f, 0.42f);
         [SerializeField] bool startsOn;
 
-        MaterialPropertyBlock block;
+        Material cloth;
         bool isOn;
 
         public string Prompt => isOn ? "Apagar abajur" : "Acender abajur";
 
         void Start() => Set(startsOn);
+
+        void OnDestroy()
+        {
+            if (cloth != null) Destroy(cloth);
+        }
 
         public void Interact() => Set(!isOn);
 
@@ -22,9 +27,10 @@ namespace Veylmoor.Interaction
         {
             isOn = on;
             bulb.enabled = on;
-            block ??= new MaterialPropertyBlock();
-            block.SetColor("_EmissionColor", on ? glow : Color.black);
-            shade.SetPropertyBlock(block);
+            // Cópia do material só desta cúpula, para não alterar o arquivo.
+            if (cloth == null) cloth = shade.material;
+            cloth.EnableKeyword("_EMISSION");
+            cloth.SetColor("_EmissionColor", on ? glow : Color.black);
         }
     }
 }
