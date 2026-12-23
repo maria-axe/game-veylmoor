@@ -22,6 +22,7 @@ namespace Veylmoor.Story
         float eyeHeight;
         string subtitle;
         bool waitingToStand;
+        string prompt;
         GUIStyle subtitleStyle;
         [SerializeField] Font subtitleFont;
         float nextBreath;
@@ -107,6 +108,47 @@ namespace Veylmoor.Story
             Finish();
         }
 
+        /// Tira o controle do jogador (o roteiro assume a câmera).
+        public void Freeze() => SetControl(false);
+
+        /// Falso despertar: ela acorda de novo na cama e, ao acender o abajur, vê o copo.
+        public IEnumerator WakeAgain(Lamp lamp, Vector3 glassPosition)
+        {
+            SetControl(false);
+            openness = 0f;
+            subtitle = null;
+            transform.SetPositionAndRotation(standingPosition, Quaternion.Euler(0f, standingYaw, 0f));
+            head.SetPositionAndRotation(lyingPosition, Quaternion.Euler(-82f, 0f, 0f));
+            lamp.Switch(false);
+            yield return new WaitForSeconds(2f);   // o grito termina no escuro
+            breathing.volume = 0.8f;
+            panting = true;
+            yield return new WaitForSeconds(1.5f);
+
+            // Desta vez os olhos abrem de uma vez e ela se senta no susto
+            yield return Eyes(1f, 0.3f);
+            yield return MoveHead(sittingPosition, Quaternion.Euler(8f, 20f, 0f), 0.6f);
+            yield return CalmDown(4f);
+
+            var player = GetComponent<PlayerInputReader>();
+            prompt = "Acender o abajur  [E]";
+            yield return null;
+            while (!player.InteractPressed) yield return null;
+            prompt = null;
+            lamp.Switch(true);
+            yield return new WaitForSeconds(0.8f);
+            var toGlass = Quaternion.LookRotation(glassPosition + Vector3.up * 0.05f - sittingPosition);
+            yield return MoveHead(sittingPosition, toGlass, 1.8f);
+            yield return new WaitForSeconds(4f);
+
+            prompt = "Levantar  [E]";
+            yield return null;
+            while (!player.InteractPressed) yield return null;
+            prompt = null;
+            yield return MoveHead(standingPosition + Vector3.up * eyeHeight, Quaternion.Euler(0f, standingYaw, 0f), 1.8f);
+            Finish();
+        }
+
         IEnumerator Eyes(float target, float seconds)
         {
             float from = openness;
@@ -178,6 +220,7 @@ namespace Veylmoor.Story
         {
             if (subtitle != null) Caption(subtitle, Screen.height * 0.84f);
             else if (waitingToStand) Caption("Levantar  [E]", Screen.height * 0.6f);
+            else if (prompt != null) Caption(prompt, Screen.height * 0.6f);
             if (openness >= 1f) return;
             if (!Mathf.Approximately(openness, paintedOpenness)) PaintLids();
             GUI.DrawTexture(new Rect(0, 0, Screen.width, Screen.height), lids, ScaleMode.StretchToFill, true);

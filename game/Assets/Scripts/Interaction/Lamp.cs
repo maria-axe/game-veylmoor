@@ -23,6 +23,9 @@ namespace Veylmoor.Interaction
 
         public void Interact() => Set(!isOn);
 
+        /// Usado pelo roteiro (falso despertar).
+        public void Switch(bool on) => Set(on);
+
         void Set(bool on)
         {
             isOn = on;

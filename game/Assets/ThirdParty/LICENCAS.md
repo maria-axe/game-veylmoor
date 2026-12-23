@@ -19,3 +19,10 @@
 - `Assets/ThirdParty/Fonts/IMFellEnglish/`: fonte IM Fell English (Igino Marini), SIL Open Font License; texto em OFL.txt. https://fonts.google.com/specimen/IM+Fell+English
 
 - `Assets/Audio/suave/`: porta e passos da Kenney (CC0) abafados e com volume menor; `torneira.wav` é um trecho de "Faucet water into sink.ogg", Wikimedia Commons, domínio público. https://commons.wikimedia.org/wiki/File:Faucet_water_into_sink.ogg
+
+- `Assets/Audio/chamado.wav` e `chamado_cabana.wav`: voz sintética (Chatterbox Turbo, MIT; marca d'água inaudível), com referência da voz Piper LJSpeech (domínio público), transformada em sussurro.
+
+- `Assets/Audio/fala_acontecendo.wav`, `fala_alguem.wav`: voz sintética (Chatterbox Turbo, MIT; marca d'água inaudível), com a mesma referência de `fala_pesadelo.wav` (Piper Kristin, domínio público).
+- `Assets/Audio/porta_sozinha.wav` e `agarrao.wav`: montados a partir dos sons de porta da Kenney (CC0).
+- Mãos do pesadelo (malhas, textura e materiais): original do projeto, gerado por script.
+- `Assets/Audio/Local/grito.wav` (fora do Git): "Scared woman scream" (universfield-…-191977), Pixabay, Pixabay Content License: uso gratuito no jogo, sem distribuir o arquivo solto. https://pixabay.com/sound-effects/

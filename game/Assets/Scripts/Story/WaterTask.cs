@@ -42,6 +42,21 @@ namespace Veylmoor.Story
         /// Verdadeiro depois que ela bebe; a voz (R6) começa a partir daqui.
         public bool HasDrunk { get; private set; }
 
+        public bool IsDrinking { get; private set; }
+
+        /// No falso despertar o copo aparece pela metade, longe da cozinha.
+        public void LeaveHalfFull(Vector3 position)
+        {
+            StopAllCoroutines();
+            step = Step.Busy;   // a tarefa acabou
+            audioSource.Stop();
+            stream.SetActive(false);
+            glass.SetParent(null, true);
+            glass.SetPositionAndRotation(position, Quaternion.identity);
+            glass.GetComponent<Collider>().enabled = false;
+            SetLevel(0.5f);
+        }
+
         public string PutBackPrompt => step == Step.Empty ? "Guardar o copo" : null;
 
         public void PutBack()
@@ -110,6 +125,7 @@ namespace Veylmoor.Story
         IEnumerator DrinkRoutine()
         {
             movement.enabled = false;
+            IsDrinking = true;
             var looking = head.localRotation;
             StartCoroutine(TurnHead(Quaternion.Euler(HeadBack, 0f, 0f), 0.8f));
             yield return Move(AtMouth, -50f, 0.9f);
@@ -125,6 +141,7 @@ namespace Veylmoor.Story
             StartCoroutine(TurnHead(looking, 0.8f));
             yield return Move(InHand, 0f, 0.8f);
             movement.enabled = true;
+            IsDrinking = false;
             HasDrunk = true;
         }
 
