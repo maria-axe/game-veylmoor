@@ -15,6 +15,7 @@
 - Controles por toque previstos desde o início.
 
 - Câmera em primeira pessoa.
+- Estilo visual: realista; móveis prontos, conferindo a licença de cada um.
 - Primeira cena: pesadelo com a cabana e despertar (ver `cena-01-pesadelo.md`).
 - Narração pela voz dela, curta e com legendas.
 
