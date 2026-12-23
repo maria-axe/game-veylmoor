@@ -450,8 +450,9 @@ GameObject:
   m_Component:
   - component: {fileID: 410142870}
   - component: {fileID: 410142873}
-  - component: {fileID: 410142872}
   - component: {fileID: 410142871}
+  - component: {fileID: 410142875}
+  - component: {fileID: 410142874}
   m_Layer: 0
   m_Name: AbajurCupula
   m_TagString: Untagged
@@ -523,8 +524,32 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!136 &410142872
-CapsuleCollider:
+--- !u!33 &410142873
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 410142869}
+  m_Mesh: {fileID: 10206, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &410142874
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 410142869}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a765cee428fb159a1b3e8a4321831bd9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Veylmoor.Interaction.Lamp
+  bulb: {fileID: 253696793}
+  shade: {fileID: 410142871}
+  glow: {r: 1, g: 0.72, b: 0.42, a: 1}
+  startsOn: 0
+--- !u!65 &410142875
+BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -541,19 +566,9 @@ CapsuleCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.5
-  m_Height: 2
-  m_Direction: 1
-  m_Center: {x: 0, y: 0, z: 0}
---- !u!33 &410142873
-MeshFilter:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 410142869}
-  m_Mesh: {fileID: 10206, guid: 0000000000000000e000000000000000, type: 0}
+  serializedVersion: 3
+  m_Size: {x: 1.2, y: 3, z: 1.2}
+  m_Center: {x: 0.000000059604645, y: 0, z: -0.00000008940697}
 --- !u!1 &448017890
 GameObject:
   m_ObjectHideFlags: 0
@@ -1800,6 +1815,7 @@ GameObject:
   - component: {fileID: 1995495896}
   - component: {fileID: 1995495895}
   - component: {fileID: 1995495894}
+  - component: {fileID: 1995495898}
   m_Layer: 0
   m_Name: Carol
   m_TagString: Untagged
@@ -1877,6 +1893,20 @@ Transform:
   - {fileID: 2033160214}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1995495898
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1995495893}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 852f2c1bd46eb459eb82f86e51deae2f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Veylmoor.Interaction.PlayerInteractor
+  head: {fileID: 2033160214}
+  reach: 1.8
 --- !u!1 &2023573771
 GameObject:
   m_ObjectHideFlags: 0

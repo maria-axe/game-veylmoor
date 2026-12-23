@@ -14,6 +14,9 @@ namespace Veylmoor.Player
         /// Giro deste quadro, em graus.
         public Vector2 Look { get; private set; }
 
+        /// Verdadeiro só no quadro em que o jogador pede para interagir.
+        public bool InteractPressed { get; private set; }
+
         void OnEnable() => SetCursorLocked(true);
         void OnDisable() => SetCursorLocked(false);
 
@@ -33,7 +36,11 @@ namespace Veylmoor.Player
             }
             Move = Vector2.ClampMagnitude(move, 1f);
 
-            if (mouse != null && mouse.leftButton.wasPressedThisFrame) SetCursorLocked(true);
+            // Com o mouse solto, o primeiro clique só prende o cursor.
+            bool clicked = mouse != null && mouse.leftButton.wasPressedThisFrame;
+            InteractPressed = (keyboard != null && keyboard.eKey.wasPressedThisFrame)
+                              || (clicked && Cursor.lockState == CursorLockMode.Locked);
+            if (clicked) SetCursorLocked(true);
             bool locked = Cursor.lockState == CursorLockMode.Locked;
             Look = mouse != null && locked ? mouse.delta.ReadValue() * mouseSensitivity : Vector2.zero;
         }
