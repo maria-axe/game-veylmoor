@@ -14,3 +14,6 @@ game/*.slnx
 *.aab
 *.keystore
 game/.utmp/
+# Áudio com licença a confirmar: não enviar ao GitHub
+game/Assets/Audio/Local/
+game/Assets/Audio/Local.meta
