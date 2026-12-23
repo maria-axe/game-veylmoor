@@ -1,0 +1,15 @@
+# Unity (projeto em game/)
+game/[Ll]ibrary/
+game/[Tt]emp/
+game/[Oo]bj/
+game/[Ll]ogs/
+game/[Uu]ser[Ss]ettings/
+game/[Bb]uild/
+game/[Bb]uilds/
+game/[Mm]emoryCaptures/
+game/*.csproj
+game/*.sln
+game/*.slnx
+*.apk
+*.aab
+*.keystore
