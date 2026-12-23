@@ -5,7 +5,7 @@ Ela não entende o pesadelo a princípio.
 
 ## Roteiro
 1. **Pesadelo:** diante de uma cabana estranha, a porta se abre; ela caminha até lá, algo chama de dentro.
-2. **Despertar:** acorda assustada no quarto escuro e liga o abajur.
+2. **Despertar:** acorda assustada no quarto escuro, senta na cama e suspira e diz "Okay... it was just a nightmare. God, I need a glass of water." (legendas: "Ah... foi só um pesadelo." e "Meu Deus, preciso de um copo d'água."); levanta e liga o abajur.
 3. **Cozinha:** vai tomar um copo de água.
 4. **A voz:** baixinho, como no pesadelo: "Carol...".
 5. **Segundo despertar:** era outro pesadelo; acorda de novo na cama.
@@ -44,4 +44,7 @@ Inimigos, inventário, combate, menu completo, versão de celular.
 ## Em aberto
 - História a aprimorar depois.
 - No pesadelo, o jogador controla a caminhada: sim.
-- Falas de Carol.
+- Demais falas de Carol.
+
+## Decisões
+- Vozes em inglês, legendas em português.

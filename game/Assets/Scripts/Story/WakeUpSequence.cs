@@ -11,6 +11,7 @@ namespace Veylmoor.Story
     {
         [SerializeField] Transform head;
         [SerializeField] AudioSource breathing;
+        [SerializeField] AudioClip nightmareLine;   // voz da Carol; opcional
         [SerializeField] Vector3 lyingPosition = new Vector3(-1.48f, 0.82f, -2.05f);
         [SerializeField] Vector3 sittingPosition = new Vector3(-1.35f, 1.2f, -1.6f);
         [SerializeField] Vector3 standingPosition = new Vector3(-0.4f, 0.05f, -1.35f);
@@ -19,6 +20,10 @@ namespace Veylmoor.Story
         float openness;   // 0 = olhos fechados, 1 = abertos
         bool running;
         float eyeHeight;
+        string subtitle;
+        bool waitingToStand;
+        GUIStyle subtitleStyle;
+        [SerializeField] Font subtitleFont;
         float nextBreath;
         bool panting;   // respiração ofegante repetida
 
@@ -78,10 +83,25 @@ namespace Veylmoor.Story
             breathing.volume = 0.25f;
             breathing.pitch = 0.92f;
             if (breathing.clip != null) breathing.PlayOneShot(breathing.clip);
-            yield return new WaitForSeconds(1.2f);
+            yield return new WaitForSeconds(1.8f);
 
-            // Olha para o lado e se levanta
-            yield return MoveHead(sittingPosition, Quaternion.Euler(12f, 95f, 0f), 1f);
+            // Ainda sentada, ela se acalma
+            // Uma só gravação, duas legendas; a segunda indica ao jogador o próximo passo
+            breathing.volume = 1f;
+            breathing.pitch = 1f;
+            if (nightmareLine != null) breathing.PlayOneShot(nightmareLine);
+            subtitle = "Ah... foi só um pesadelo.";
+            yield return new WaitForSeconds(3.2f);
+            subtitle = "Meu Deus, preciso de um copo d'água.";
+            yield return new WaitForSeconds(2.8f);
+            subtitle = null;
+
+            waitingToStand = true;
+            var player = GetComponent<PlayerInputReader>();
+            yield return null;
+            while (!player.InteractPressed) yield return null;
+            waitingToStand = false;
+
             var standingHead = standingPosition + Vector3.up * eyeHeight;
             yield return MoveHead(standingHead, Quaternion.Euler(0f, standingYaw, 0f), 1.8f);
             Finish();
@@ -114,6 +134,8 @@ namespace Veylmoor.Story
         void Finish()
         {
             running = false;
+            subtitle = null;
+            waitingToStand = false;
             openness = 1f;
             head.localPosition = Vector3.up * eyeHeight;
             head.localRotation = Quaternion.identity;
@@ -154,9 +176,23 @@ namespace Veylmoor.Story
 
         void OnGUI()
         {
+            if (subtitle != null) Caption(subtitle, Screen.height * 0.84f);
+            else if (waitingToStand) Caption("Levantar  [E]", Screen.height * 0.6f);
             if (openness >= 1f) return;
             if (!Mathf.Approximately(openness, paintedOpenness)) PaintLids();
             GUI.DrawTexture(new Rect(0, 0, Screen.width, Screen.height), lids, ScaleMode.StretchToFill, true);
+        }
+
+        void Caption(string text, float y)
+        {
+            subtitleStyle ??= new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, font = subtitleFont };
+            subtitleStyle.fontSize = Mathf.RoundToInt(Screen.height * 0.042f);
+            var area = new Rect(0, y, Screen.width, Screen.height * 0.08f);
+            var previous = GUI.color;
+            GUI.color = Color.black;
+            GUI.Label(new Rect(area.x + 2, area.y + 2, area.width, area.height), text, subtitleStyle);
+            GUI.color = previous;
+            GUI.Label(area, text, subtitleStyle);
         }
 
         void PaintLids()

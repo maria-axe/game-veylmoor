@@ -13,6 +13,8 @@ namespace Veylmoor.Interaction
         IInteractable target;
         GUIStyle style;
 
+        public bool HasTarget => target != null;
+
         void Awake() => input = GetComponent<PlayerInputReader>();
 
         void Update()
@@ -20,6 +22,7 @@ namespace Veylmoor.Interaction
             target = Physics.Raycast(head.position, head.forward, out var hit, reach)
                 ? hit.collider.GetComponentInParent<IInteractable>()
                 : null;
+            if (target != null && target.Prompt == null) target = null;   // nada a fazer agora
             if (target != null && input.InteractPressed) target.Interact();
         }
 

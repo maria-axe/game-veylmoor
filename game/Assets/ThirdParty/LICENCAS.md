@@ -9,3 +9,13 @@
 | white_plaster_02 | https://polyhaven.com/a/white_plaster_02 | CC0 |
 | oak_wood_planks | https://polyhaven.com/a/oak_wood_planks | CC0 |
 | GothicCabinet_01 | https://polyhaven.com/a/GothicCabinet_01 | CC0 |
+
+- `Assets/Audio/gole.wav` (convertido para WAV): "Swallowing gulp.ogg", Wikimedia Commons, domínio público. https://commons.wikimedia.org/wiki/File:Swallowing_gulp.ogg
+
+- `Assets/Audio/fala_pesadelo.wav`: voz sintética gerada com Chatterbox (MIT, Resemble AI; traz marca d'água inaudível), versão Turbo, com referência da voz Piper Kristin (dados do LibriVox, domínio público).
+
+- `Assets/ThirdParty/Kenney/RpgAudio/`: porta, rangido e passos do pacote "RPG Audio" da Kenney, CC0. https://kenney.nl/assets/rpg-audio
+
+- `Assets/ThirdParty/Fonts/IMFellEnglish/`: fonte IM Fell English (Igino Marini), SIL Open Font License; texto em OFL.txt. https://fonts.google.com/specimen/IM+Fell+English
+
+- `Assets/Audio/suave/`: porta e passos da Kenney (CC0) abafados e com volume menor; `torneira.wav` é um trecho de "Faucet water into sink.ogg", Wikimedia Commons, domínio público. https://commons.wikimedia.org/wiki/File:Faucet_water_into_sink.ogg
