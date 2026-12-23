@@ -13,3 +13,4 @@ game/*.slnx
 *.apk
 *.aab
 *.keystore
+game/.utmp/
