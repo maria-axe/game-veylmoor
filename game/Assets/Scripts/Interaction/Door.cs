@@ -11,13 +11,15 @@ namespace Veylmoor.Interaction
         [SerializeField] AudioClip openSound;
         [SerializeField] AudioClip creakSound;
         [SerializeField] AudioClip slamSound;
+        [SerializeField] string label = "porta";
+        [SerializeField] Light inside;   // luz interna (geladeira); opcional
 
         Quaternion closedRotation;
         Quaternion openRotation;
         bool isOpen;
         bool closing;
 
-        public string Prompt => isOpen ? "Fechar porta" : "Abrir porta";
+        public string Prompt => (isOpen ? "Fechar " : "Abrir ") + label;
 
         void Awake()
         {
@@ -39,6 +41,7 @@ namespace Veylmoor.Interaction
         {
             var target = isOpen ? openRotation : closedRotation;
             transform.localRotation = Quaternion.RotateTowards(transform.localRotation, target, degreesPerSecond * Time.deltaTime);
+            if (inside != null) inside.enabled = isOpen || Quaternion.Angle(transform.localRotation, closedRotation) > 1f;
             // A batida soa só quando a folha chega ao batente
             if (closing && Quaternion.Angle(transform.localRotation, closedRotation) < 0.5f)
             {
