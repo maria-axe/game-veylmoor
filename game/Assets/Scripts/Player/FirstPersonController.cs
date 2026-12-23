@@ -23,8 +23,12 @@ namespace Veylmoor.Player
 
         void Update()
         {
-            transform.Rotate(0f, input.Look.x, 0f);
-            pitch = Mathf.Clamp(pitch - input.Look.y, -maxPitch, maxPitch);
+            // Uma leitura inválida do mouse (NaN) travaria a câmera até reiniciar.
+            Vector2 look = input.Look;
+            if (!float.IsFinite(look.x) || !float.IsFinite(look.y)) look = Vector2.zero;
+
+            transform.Rotate(0f, look.x, 0f);
+            pitch = Mathf.Clamp(pitch - look.y, -maxPitch, maxPitch);
             head.localRotation = Quaternion.Euler(pitch, 0f, 0f);
 
             fallSpeed = body.isGrounded ? -1f : fallSpeed + gravity * Time.deltaTime;
