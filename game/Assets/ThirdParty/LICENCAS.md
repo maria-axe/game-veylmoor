@@ -8,3 +8,4 @@
 | painted_plaster_wall | https://polyhaven.com/a/painted_plaster_wall | CC0 |
 | white_plaster_02 | https://polyhaven.com/a/white_plaster_02 | CC0 |
 | oak_wood_planks | https://polyhaven.com/a/oak_wood_planks | CC0 |
+| GothicCabinet_01 | https://polyhaven.com/a/GothicCabinet_01 | CC0 |
