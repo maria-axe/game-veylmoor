@@ -17,3 +17,5 @@ game/.utmp/
 # Áudio com licença a confirmar: não enviar ao GitHub
 game/Assets/Audio/Local/
 game/Assets/Audio/Local.meta
+game/Assets/ThirdParty/Local/
+game/Assets/ThirdParty/Local.meta

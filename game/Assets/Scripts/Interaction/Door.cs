@@ -44,6 +44,9 @@ namespace Veylmoor.Interaction
             Play(selfOpenSound != null ? selfOpenSound : creakSound);
         }
 
+        /// Passa a abrir normalmente, pelo jogador.
+        public void Unlock() => locked = false;
+
         /// Volta a fechada e trancada, sem som (ela acordou: nada daquilo aconteceu).
         public void ResetLocked()
         {

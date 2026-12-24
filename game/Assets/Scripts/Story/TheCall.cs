@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using Veylmoor.Interaction;
 
 namespace Veylmoor.Story
@@ -26,9 +27,16 @@ namespace Veylmoor.Story
         [SerializeField] WakeUpSequence wakeUp;
         [SerializeField] Lamp lamp;
         [SerializeField] GameObject doorwayBlock;   // impede que ela saia antes da hora
+        [SerializeField] GameObject darkness;   // o breu do pesadelo atrás da porta
+        [SerializeField] GameObject hallway;   // o que há de verdade lá fora: o corredor do prédio
         [SerializeField] Vector3 doorway = new Vector3(-1.15f, 1.2f, 7.47f);
         [SerializeField] Vector3 nightstand = new Vector3(-0.22f, 0.7f, -2.13f);
         [SerializeField] float reach = 1.5f;
+        [SerializeField] Elevator lift;
+        [SerializeField] MotoRide moto;   // opcional: o modelo não vai para o Git
+        [SerializeField] RoadTrip trip;
+        [SerializeField] GasStation station;
+        [SerializeField] Cabin cabin;
 
         AudioSource carol;
         string subtitle;
@@ -131,11 +139,51 @@ namespace Veylmoor.Story
 
             var waking = StartCoroutine(wakeUp.WakeAgain(lamp, nightstand));   // já começa de olhos fechados
             arm.gameObject.SetActive(false);
-            backDoor.ResetLocked();
-            doorwayBlock.SetActive(true);
-            water.LeaveHalfFull(nightstand);
+            BecomeAwake();
             yield return waking;
         }
+
+        // Acordada, a porta dos fundos é só a porta de serviço do apartamento
+        void BecomeAwake()
+        {
+            backDoor.ResetLocked();
+            backDoor.Unlock();
+            doorwayBlock.SetActive(false);
+            darkness.SetActive(false);
+            hallway.SetActive(true);
+            water.LeaveHalfFull(nightstand);
+        }
+
+#if UNITY_EDITOR
+        // Atalhos de teste (só no editor): P pula para depois do despertar, na porta de serviço;
+        // O vai direto para a estrada, já na moto; I vai para pouco antes do posto; U, para o fim da estrada.
+        void Update()
+        {
+            if (Keyboard.current == null) return;
+            bool gas = Keyboard.current.iKey.wasPressedThisFrame;
+            bool end = Keyboard.current.uKey.wasPressedThisFrame;
+            bool road = gas || end || Keyboard.current.oKey.wasPressedThisFrame;
+            if (!road && !Keyboard.current.pKey.wasPressedThisFrame) return;
+            StopAllCoroutines();
+            subtitle = null;
+            if (carol != null) carol.Stop();
+            voice.Stop();
+            arm.gameObject.SetActive(false);
+            trip.ResetHome();
+            if (moto != null) moto.ResetHome();
+            wakeUp.Skip();
+            lift.ResetHome();
+            lamp.Switch(true);
+            BecomeAwake();
+            var player = wakeUp.GetComponent<CharacterController>();
+            player.enabled = false;
+            player.transform.SetPositionAndRotation(new Vector3(0.3f, 0.05f, 7.45f), Quaternion.Euler(0f, 270f, 0f));
+            player.enabled = true;
+            if (road) trip.JumpToRoad();
+            if (gas) station.JumpNear();
+            if (end) cabin.JumpNear();
+        }
+#endif
 
         float DistanceToDoorway()
         {

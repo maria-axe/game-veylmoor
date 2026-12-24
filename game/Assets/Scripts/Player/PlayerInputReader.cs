@@ -17,6 +17,12 @@ namespace Veylmoor.Player
         /// Verdadeiro só no quadro em que o jogador pede para interagir.
         public bool InteractPressed { get; private set; }
 
+        /// Verdadeiro só no quadro em que o jogador liga ou desliga o farol.
+        public bool LightPressed { get; private set; }
+
+        /// Verdadeiro só no quadro em que o jogador troca entre farol baixo e alto.
+        public bool HighBeamPressed { get; private set; }
+
         void OnEnable() => SetCursorLocked(true);
         void OnDisable() => SetCursorLocked(false);
 
@@ -35,6 +41,8 @@ namespace Veylmoor.Player
                 if (keyboard.escapeKey.wasPressedThisFrame) SetCursorLocked(false);
             }
             Move = Vector2.ClampMagnitude(move, 1f);
+            LightPressed = keyboard != null && keyboard.fKey.wasPressedThisFrame;
+            HighBeamPressed = keyboard != null && keyboard.gKey.wasPressedThisFrame;
 
             // Com o mouse solto, o primeiro clique só prende o cursor.
             bool clicked = mouse != null && mouse.leftButton.wasPressedThisFrame;

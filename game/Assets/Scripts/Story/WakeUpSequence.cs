@@ -108,6 +108,15 @@ namespace Veylmoor.Story
             Finish();
         }
 
+        /// Atalho de teste: encerra qualquer despertar e devolve o controle.
+        public void Skip()
+        {
+            StopAllCoroutines();
+            prompt = null;
+            panting = false;
+            Finish();
+        }
+
         /// Tira o controle do jogador (o roteiro assume a câmera).
         public void Freeze() => SetControl(false);
 
